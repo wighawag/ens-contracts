@@ -13,7 +13,7 @@ export const config = {
       1: '0xFe89cc7aBB2C4183683ab71653C4cdc9B02D44b7', // mainnet
     },
   },
-  networks: {
+  chains: {
     hardhat: {
       rpcUrl: 'http://127.0.0.1:8545',
       tags: ['test', 'legacy', 'use_root'],

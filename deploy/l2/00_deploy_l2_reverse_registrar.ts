@@ -296,7 +296,7 @@ const safeDeploy = async (
 }
 
 export default execute(
-  async ({ deploy, namedAccounts, network, save, viem, config }) => {
+  async ({ deploy, namedAccounts, network, save, viem, context }) => {
     const { deployer } = namedAccounts
     const chainId = network.chain.id
     const coinType = evmChainIdToCoinType(chainId) as bigint
@@ -305,7 +305,7 @@ export default execute(
     const REVERSE_NAMESPACE = `${coinTypeHex}.reverse`
     const REVERSENODE = namehash(REVERSE_NAMESPACE)
 
-    if (process.env.SAFE_PROPOSER_KEY && config.saveDeployments) {
+    if (process.env.SAFE_PROPOSER_KEY && context.saveDeployments) {
       return await safeDeploy(
         { network, save, viem },
         {

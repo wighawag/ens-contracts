@@ -34,7 +34,7 @@ export default execute(
     tx,
     namedAccounts: { deployer },
     network,
-    config,
+    context,
     savePendingExecution,
   }) => {
     const registry = get<(typeof artifacts.ENSRegistry)['abi']>('ENSRegistry')
@@ -47,7 +47,7 @@ export default execute(
     const fetchedSuffixes = await fetchPublicSuffixes()
     const allowUnsafe =
       network.tags?.allow_unsafe ||
-      (network.tags?.test && !config.saveDeployments)
+      (network.tags?.test && !context.saveDeployments)
 
     let suffixes = await Promise.all(
       fetchedSuffixes.map(async (suffix) => {
@@ -110,7 +110,7 @@ export default execute(
       params: [multicallAddress, 'latest'],
     })
 
-    if (!multicallExistingBytecode && !config.saveDeployments) {
+    if (!multicallExistingBytecode && !context.saveDeployments) {
       console.log('  - Deploying Multicall')
       await tx({
         to: '0x05f32B3cC3888453ff71B01135B34FF8e41263F2',

@@ -1,5 +1,5 @@
 import { createAnvil } from '@viem/anvil'
-import { executeDeployScripts, resolveConfig } from 'rocketh'
+import { executeDeployScripts } from 'rocketh'
 import { createWalletClient, http } from 'viem'
 
 const t0 = Date.now()
@@ -22,19 +22,24 @@ const accounts = { deployer, owner }
 process.env.BATCH_GATEWAY_URLS = '["x-batch-gateway:true"]'
 
 const env = await executeDeployScripts(
-  resolveConfig({
-    network: {
-      name: 'local',
-      tags: ['test', 'legacy', 'use_root', 'allow_unsafe'],
-      nodeUrl: hostPort,
-      fork: false,
-      pollingInterval: Math.max(1, pollingInterval) / 1000, // can't be 0
+  {
+    environments: {
+      local: {
+        chain: 31337,
+        overrides: {
+          rpcUrl: hostPort,
+          tags: ['test', 'legacy', 'use_root', 'allow_unsafe'],
+        },
+      },
     },
+    defaultPollingInterval: Math.max(1, pollingInterval) / 1000, // can't be 0
     accounts,
+  },
+  {
     askBeforeProceeding: false,
     saveDeployments: false,
     logLevel: 1,
-  }),
+  },
 )
 
 console.table(

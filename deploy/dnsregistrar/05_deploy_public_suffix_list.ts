@@ -19,7 +19,7 @@ export default execute(
     execute: write,
     namedAccounts: { deployer, owner },
     network,
-    config,
+    context,
   }) => {
     const psl = await deploy('SimplePublicSuffixList', {
       account: deployer,
@@ -45,7 +45,7 @@ export default execute(
     const fetchedSuffixes = await fetchPublicSuffixes()
     const allowUnsafe =
       network.tags?.allow_unsafe ||
-      (network.tags?.test && !config.saveDeployments)
+      (network.tags?.test && !context.saveDeployments)
 
     // Right now we're only going to support top-level, non-idna suffixes
     const suffixes = fetchedSuffixes.filter((suffix) =>
